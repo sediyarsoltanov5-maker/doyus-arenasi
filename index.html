@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Döyüş Arenası</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10131c;color:#fff;font-family:system-ui,-apple-system,sans-serif;overflow:hidden;touch-action:none}
+#wrap{height:100dvh;display:flex;flex-direction:column;max-width:900px;margin:auto;padding:10px;gap:8px}
+header{display:flex;justify-content:space-between;align-items:center;font-weight:800;letter-spacing:1px}
+#arena{position:relative;flex:1;min-height:250px;border:2px solid #39445b;border-radius:18px;overflow:hidden;background:linear-gradient(#202c43 0%,#121827 65%,#34303a 65%,#171923 100%)}
+#arena:before{content:"";position:absolute;left:0;right:0;top:17%;height:3px;background:#71809b;box-shadow:0 55px #71809b,0 110px #71809b;opacity:.4}
+#floor{position:absolute;bottom:0;height:34%;width:100%;background:repeating-linear-gradient(90deg,#292b37 0 45px,#323442 45px 48px)}
+.fighter{position:absolute;bottom:25%;width:76px;height:142px;transition:left .08s linear;filter:drop-shadow(0 8px 5px #0008)}
+.head{position:absolute;top:0;left:25px;width:28px;height:30px;border-radius:50%;background:#e8b58e;border:2px solid #402c2b}
+.body{position:absolute;top:31px;left:14px;width:52px;height:58px;border-radius:14px 14px 8px 8px;background:#2879ce;border:3px solid #10131c}
+.arm{position:absolute;top:39px;width:18px;height:55px;border-radius:12px;background:#e8b58e;border:2px solid #573e34;transform-origin:top}
+.arm.l{left:5px;transform:rotate(20deg)}.arm.r{right:2px;transform:rotate(-25deg)}
+.leg{position:absolute;top:84px;width:20px;height:57px;background:#303b58;border-radius:8px;border:2px solid #10131c}
+.leg.l{left:19px;transform:rotate(8deg)}.leg.r{right:17px;transform:rotate(-8deg)}
+.enemy .body{background:#b83243}.enemy .head{background:#d79b78}
+.attack .arm.r{transform:rotate(-100deg);height:65px}.kick .leg.r{transform:rotate(-65deg);height:65px}
+.barbox{width:46%;font-size:12px;font-weight:700}.bar{height:12px;background:#3c4353;border-radius:10px;overflow:hidden;margin-top:4px}.fill{height:100%;background:#31d17c;width:100%;transition:width .15s}
+#hud{display:flex;justify-content:space-between;gap:12px}
+#message{text-align:center;min-height:24px;color:#ffd36b;font-weight:700}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 2px 12px}
+.pad{display:grid;grid-template-columns:58px 58px 58px;grid-template-rows:52px 52px;gap:5px}
+button{border:0;border-radius:14px;background:#303b53;color:white;font-weight:800;font-size:15px;box-shadow:0 4px #151b28;touch-action:none}
+button:active{transform:translateY(3px);box-shadow:0 1px #151b28}
+.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
+.actions{display:grid;grid-template-columns:repeat(2, minmax(68px,90px));gap:9px}
+.actions button{height:58px;background:#b93245}.actions button:last-child{background:#2879ce}
+#start{position:absolute;inset:0;background:#080b12d9;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;z-index:5}
+#start h1{font-size:32px;margin:0 0 8px}#start p{color:#d0d6e4;max-width:330px}
+#start button{padding:15px 28px;background:#e2a52d;color:#171923;font-size:18px}
+.small{font-size:11px;color:#aab3c5;text-align:center}
+</style>
+</head>
+<body>
+<div id="wrap">
+<header><span>🥊 DÖYÜŞ ARENASI</span><span id="round">RAUND 1</span></header>
+<div id="hud">
+ <div class="barbox">SƏN <div class="bar"><div id="pbar" class="fill"></div></div></div>
+ <div class="barbox" style="text-align:right">RƏQİB <div class="bar"><div id="ebar" class="fill" style="background:#ed5363;margin-left:auto"></div></div></div>
+</div>
+<div id="arena">
+ <div id="floor"></div>
+ <div id="player" class="fighter" style="left:18%"><div class="head"></div><div class="body"></div><div class="arm l"></div><div class="arm r"></div><div class="leg l"></div><div class="leg r"></div></div>
+ <div id="enemy" class="fighter enemy" style="left:68%"><div class="head"></div><div class="body"></div><div class="arm l"></div><div class="arm r"></div><div class="leg l"></div><div class="leg r"></div></div>
+ <div id="start"><h1>SON DÖYÜŞ</h1><p>Rəqibini məğlub et! Hərəkət et, yumruq və təpik vur. Telefonu üfüqi tutaraq daha rahat oyna.</p><button id="play">OYUNA BAŞLA</button></div>
+</div>
+<div id="message">Hazırsan? Arenaya daxil ol!</div>
+<div class="controls">
+ <div class="pad">
+  <button class="up" data-move="up">▲</button><button class="left" data-move="left">◀</button><button class="down" data-move="down">▼</button><button class="right" data-move="right">▶</button>
+ </div>
+ <div class="actions"><button id="punch">👊 YUMRUQ</button><button id="kick">🦵 TƏPİK</button></div>
+</div>
+<div class="small">İdarəetmə: oxlarla hərəkət et · Yumruq və təpiklə hücum et</div>
+</div>
+<script>
+const player=document.getElementById('player'), enemy=document.getElementById('enemy'), arena=document.getElementById('arena');
+const pbar=document.getElementById('pbar'), ebar=document.getElementById('ebar'), msg=document.getElementById('message');
+let px=18, ex=68, php=100, ehp=100, active=false, busy=false, round=1, enemyTimer;
+function bars(){pbar.style.width=php+'%';ebar.style.width=ehp+'%'}
+function pos(){player.style.left=px+'%';enemy.style.left=ex+'%'}
+function say(t){msg.textContent=t}
+function start(){px=18;ex=68;php=ehp=100;active=true;busy=false;bars();pos();document.getElementById('start').style.display='none';say('Döyüş başladı! Rəqibə yaxınlaş!');clearInterval(enemyTimer);enemyTimer=setInterval(()=>{if(!active||busy)return;let d=Math.abs(px-ex);if(d<23){php=Math.max(0,php-7);bars();enemy.classList.add('attack');setTimeout(()=>enemy.classList.remove('attack'),220);say('Rəqib sənə zərbə vurdu!');if(!php)finish(false)}else{ex+=px>ex?2:-2;ex=Math.max(5,Math.min(82,ex));pos()}},1000)}
+function move(dir){if(!active||busy)return;let step=4;if(dir==='left')px-=step;if(dir==='right')px+=step;if(dir==='up')px-=1;if(dir==='down')px+=1;px=Math.max(3,Math.min(82,px));pos()}
+document.querySelectorAll('[data-move]').forEach(b=>{let timer;const go=()=>{move(b.dataset.move);timer=setInterval(()=>move(b.dataset.move),100)};b.addEventListener('pointerdown',e=>{e.preventDefault();go()});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearInterval(timer)))});
+function hit(type){if(!active||busy)return;let distance=Math.abs(px-ex);if(distance>25){say('Çox uzaqdasan! Rəqibə yaxınlaş.');return}busy=true;player.classList.add(type==='kick'?'kick':'attack');let damage=type==='kick'?22:14;ehp=Math.max(0,ehp-damage);bars();say(type==='kick'?'Güclü təpik! -22 HP':'Dəqiq yumruq! -14 HP');setTimeout(()=>{player.classList.remove('kick','attack');busy=false;if(!ehp)finish(true)},350)}
+document.getElementById('punch').addEventListener('pointerdown',e=>{e.preventDefault();hit('punch')});
+document.getElementById('kick').addEventListener('pointerdown',e=>{e.preventDefault();hit('kick')});
+function finish(win){active=false;clearInterval(enemyTimer);say(win?'🏆 QƏLƏBƏ! Sən arenanın çempionusan!':'MƏĞLUBİYYƏT! Yenidən cəhd et.');document.querySelector('#start h1').textContent=win?'ÇEMPİON!':'OYUN BİTDİ';document.querySelector('#start p').textContent=win?'Rəqibini məğlub etdin! Yenidən oynamaq istəyirsən?':'Bu dəfə alınmadı. Bir də yoxla!';document.getElementById('play').textContent='YENİDƏN OYNA';document.getElementById('start').style.display='flex'}
+const playButton=document.getElementById('play');
+playButton.addEventListener('click',e=>{e.preventDefault();start()});
+playButton.addEventListener('touchend',e=>{e.preventDefault();start()},{passive:false});
+</script>
+</body></html>
